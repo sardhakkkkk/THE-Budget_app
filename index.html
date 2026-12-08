@@ -20,6 +20,53 @@
       inputmode="decimal"
       placeholder="Monthly budget"
     >
+
+    <section class="weekly-section" aria-labelledby="weekly-heading">
+      <h2 id="weekly-heading">Weekly budget</h2>
+      <div class="weekly-summary">
+        <span>Budget for each week</span>
+        <output id="weekly-budget" aria-live="polite">--</output>
+      </div>
+
+      <div class="week-list">
+        <section class="week-card" aria-labelledby="week-1-heading">
+          <div class="week-heading-row">
+            <h3 id="week-1-heading">Week 1:</h3>
+            <output class="week-budget" id="week-1-budget" aria-label="Week 1 budget">--</output>
+          </div>
+          <div class="week-progress-row">
+            <progress max="100" value="0" aria-label="Week 1 progress"></progress>
+          </div>
+        </section>
+        <section class="week-card" aria-labelledby="week-2-heading">
+          <div class="week-heading-row">
+            <h3 id="week-2-heading">Week 2:</h3>
+            <output class="week-budget" id="week-2-budget" aria-label="Week 2 budget">--</output>
+          </div>
+          <div class="week-progress-row">
+            <progress max="100" value="0" aria-label="Week 2 progress"></progress>
+          </div>
+        </section>
+        <section class="week-card" aria-labelledby="week-3-heading">
+          <div class="week-heading-row">
+            <h3 id="week-3-heading">Week 3:</h3>
+            <output class="week-budget" id="week-3-budget" aria-label="Week 3 budget">--</output>
+          </div>
+          <div class="week-progress-row">
+            <progress max="100" value="0" aria-label="Week 3 progress"></progress>
+          </div>
+        </section>
+        <section class="week-card" aria-labelledby="week-4-heading">
+          <div class="week-heading-row">
+            <h3 id="week-4-heading">Week 4:</h3>
+            <output class="week-budget" id="week-4-budget" aria-label="Week 4 budget">--</output>
+          </div>
+          <div class="week-progress-row">
+            <progress max="100" value="0" aria-label="Week 4 progress"></progress>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
