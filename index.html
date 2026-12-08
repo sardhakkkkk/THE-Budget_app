@@ -20,6 +20,38 @@
       inputmode="decimal"
       placeholder="Monthly budget"
     >
+    <label for="savings-goal">Savings Goal</label>
+    <input
+      id="savings-goal"
+      name="savings-goal"
+      type="number"
+      min="0"
+      step="0.01"
+      inputmode="decimal"
+      placeholder="Savings goal"
+    >
+
+    <section class="monthly-summary" aria-labelledby="monthly-summary-heading">
+      <h2 id="monthly-summary-heading">Monthly spending summary</h2>
+      <div class="monthly-summary-content">
+        <div class="monthly-totals">
+          <p>Monthly spending: <output id="monthly-spending-total" aria-live="polite">$0.00</output></p>
+          <p>Remaining balance: <output id="monthly-remaining-balance" aria-live="polite">--</output></p>
+        </div>
+        <div class="monthly-chart-section">
+          <div
+            class="monthly-pie-chart"
+            id="monthly-pie-chart"
+            role="img"
+            aria-label="Enter a monthly budget to see the chart"
+          ></div>
+          <ul class="monthly-chart-legend">
+            <li><span class="legend-swatch spent-swatch"></span>Spent: <output id="monthly-spent-percent">--</output></li>
+            <li><span class="legend-swatch remaining-swatch"></span>Remaining: <output id="monthly-remaining-percent">--</output></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="weekly-section" aria-labelledby="weekly-heading">
       <h2 id="weekly-heading">Weekly budget</h2>
@@ -34,36 +66,48 @@
             <h3 id="week-1-heading">Week 1:</h3>
             <output class="week-budget" id="week-1-budget" aria-label="Week 1 budget">--</output>
           </div>
+          <label for="week-1-spending">Week 1 spending</label>
+          <input class="week-spending" id="week-1-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 1 progress"></progress>
           </div>
+          <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
         <section class="week-card" aria-labelledby="week-2-heading">
           <div class="week-heading-row">
             <h3 id="week-2-heading">Week 2:</h3>
             <output class="week-budget" id="week-2-budget" aria-label="Week 2 budget">--</output>
           </div>
+          <label for="week-2-spending">Week 2 spending</label>
+          <input class="week-spending" id="week-2-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 2 progress"></progress>
           </div>
+          <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
         <section class="week-card" aria-labelledby="week-3-heading">
           <div class="week-heading-row">
             <h3 id="week-3-heading">Week 3:</h3>
             <output class="week-budget" id="week-3-budget" aria-label="Week 3 budget">--</output>
           </div>
+          <label for="week-3-spending">Week 3 spending</label>
+          <input class="week-spending" id="week-3-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 3 progress"></progress>
           </div>
+          <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
         <section class="week-card" aria-labelledby="week-4-heading">
           <div class="week-heading-row">
             <h3 id="week-4-heading">Week 4:</h3>
             <output class="week-budget" id="week-4-budget" aria-label="Week 4 budget">--</output>
           </div>
+          <label for="week-4-spending">Week 4 spending</label>
+          <input class="week-spending" id="week-4-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 4 progress"></progress>
           </div>
+          <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
       </div>
     </section>

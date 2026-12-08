@@ -6,11 +6,14 @@
 
 body {
   margin: 0;
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: ui-rounded, "Trebuchet MS", "Segoe UI", sans-serif;
   font-size: 18px;
   line-height: 1.5;
-  color: #1f2933;
-  background: linear-gradient(135deg, #bfdbfe, #ddd6fe 50%, #bbf7d0);
+  color: #172554;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(255, 255, 255, 0.7), transparent 30%),
+    radial-gradient(ellipse at 92% 86%, rgba(196, 181, 253, 0.55), transparent 32%),
+    linear-gradient(135deg, #bfdbfe, #e9d5ff 48%, #a5f3fc);
 }
 
 main {
@@ -18,36 +21,131 @@ main {
   max-width: 720px;
   margin: 32px auto;
   padding: 32px;
-  border: 1px solid #e0e7ff;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(49, 46, 129, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 50px rgba(49, 46, 129, 0.18);
 }
 
 h1 {
   margin: 0 0 24px;
-  font-size: 2rem;
-  color: #581c87;
+  font-size: clamp(2.25rem, 7vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  color: #4c1d95;
+}
+
+h1::after {
+  display: block;
+  width: 68px;
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+  content: "";
+}
+
+h2,
+h3 {
+  font-weight: 750;
+  letter-spacing: -0.025em;
 }
 
 label {
   display: block;
   margin-bottom: 8px;
   color: #1e293b;
+  font-weight: 650;
 }
 
 input {
   width: 100%;
   padding: 14px 16px;
   border: 2px solid #7c3aed;
-  border-radius: 12px;
+  border-radius: 14px;
   font: inherit;
   background: #f3e8ff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 input:focus {
   border-color: #5b21b6;
-  outline: 3px solid #c4b5fd;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.75);
+}
+
+.monthly-summary {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid #c4b5fd;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  box-shadow: 0 8px 20px rgba(91, 33, 182, 0.08);
+}
+
+.monthly-summary h2 {
+  margin: 0 0 14px;
+  color: #5b21b6;
+  font-size: 1.4rem;
+}
+
+.monthly-summary-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.monthly-totals p {
+  margin: 8px 0;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.monthly-totals output {
+  color: #5b21b6;
+}
+
+.monthly-chart-section {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.monthly-pie-chart {
+  width: 140px;
+  aspect-ratio: 1;
+  border: 2px solid #5b21b6;
+  border-radius: 50%;
+  background: #e2e8f0;
+  box-shadow: 0 8px 18px rgba(91, 33, 182, 0.18);
+}
+
+.monthly-chart-legend {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #1e293b;
+  font-size: 0.9rem;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+
+.spent-swatch {
+  background: #7c3aed;
+}
+
+.remaining-swatch {
+  background: #c4b5fd;
 }
 
 .weekly-section {
@@ -67,10 +165,11 @@ input:focus {
   gap: 16px;
   margin-bottom: 20px;
   padding: 16px;
-  border: 1px solid #8b5cf6;
-  border-radius: 12px;
-  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
   color: #1e293b;
+  box-shadow: 0 5px 14px rgba(91, 33, 182, 0.07);
 }
 
 .weekly-summary output {
@@ -87,9 +186,16 @@ input:focus {
 
 .week-card {
   padding: 14px;
-  border: 1px solid #3b82f6;
-  border-radius: 12px;
-  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #eff6ff, #dbeafe);
+  box-shadow: 0 5px 14px rgba(30, 64, 175, 0.08);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.week-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(30, 64, 175, 0.14);
 }
 
 .week-heading-row {
@@ -106,6 +212,14 @@ input:focus {
   font-size: 1rem;
 }
 
+.week-card > label {
+  margin-bottom: 4px;
+}
+
+.week-card > .week-spending {
+  margin-bottom: 12px;
+}
+
 .week-progress-row {
   display: flex;
   align-items: center;
@@ -119,22 +233,64 @@ input:focus {
   height: 36px;
   appearance: none;
   -webkit-appearance: none;
-  border: 2px solid #5b21b6;
-  border-radius: 0;
+  border: 2px solid #c4b5fd;
+  border-radius: 999px;
   background: #e2e8f0;
-  box-shadow: 0 2px 5px rgba(49, 46, 129, 0.12);
+  box-shadow: 0 2px 6px rgba(49, 46, 129, 0.12);
 }
 
 .week-progress-row progress::-webkit-progress-bar {
   background: #e2e8f0;
+  border-radius: 999px;
 }
 
 .week-progress-row progress::-webkit-progress-value {
   background: linear-gradient(90deg, #7c3aed, #0369a1);
+  border-radius: 999px;
 }
 
 .week-progress-row progress::-moz-progress-bar {
   background: linear-gradient(90deg, #7c3aed, #0369a1);
+  border-radius: 999px;
+}
+
+.week-progress-row progress.progress-green::-webkit-progress-value {
+  background: #16a34a;
+  border-radius: 999px;
+}
+
+.week-progress-row progress.progress-green::-moz-progress-bar {
+  background: #16a34a;
+}
+
+.week-progress-row progress.progress-orange::-webkit-progress-value {
+  background: #f97316;
+  border-radius: 999px;
+}
+
+.week-progress-row progress.progress-orange::-moz-progress-bar {
+  background: #f97316;
+}
+
+.week-progress-row progress.progress-red::-webkit-progress-value {
+  background: #dc2626;
+  border-radius: 999px;
+}
+
+.week-progress-row progress.progress-red::-moz-progress-bar {
+  background: #dc2626;
+}
+
+.remaining-budget {
+  display: block;
+  margin-top: 6px;
+  color: #1e3a8a;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.remaining-budget.overspent {
+  color: #dc2626;
 }
 
 .week-budget {
@@ -149,6 +305,14 @@ input:focus {
   text-align: center;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (max-width: 480px) {
   main {
     padding: 24px 20px;
@@ -156,5 +320,14 @@ input:focus {
 
   .week-list {
     grid-template-columns: 1fr;
+  }
+
+  .monthly-summary-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .monthly-totals {
+    justify-self: stretch;
   }
 }
