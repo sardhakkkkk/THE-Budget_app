@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My App</title>
+  <title>THE Budget app</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>My App</h1>
-    <p class="tagline">Built at the Computhink AI Coding Camp.</p>
-
-    <!-- Your app goes here. Build it one Must at a time with Copilot. -->
+    <h1>Total Budget:</h1>
+    <label for="monthly-budget">Enter your budget for this month</label>
+    <input
+      id="monthly-budget"
+      name="monthly-budget"
+      type="number"
+      min="0"
+      step="0.10"
+      inputmode="decimal"
+      placeholder="Monthly budget"
+    >
   </main>
 
   <script src="script.js"></script>
