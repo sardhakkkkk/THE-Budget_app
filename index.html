@@ -9,51 +9,89 @@
 </head>
 <body>
   <main>
-    <h1>Total Budget:</h1>
-    <label for="monthly-budget">Enter your budget for this month</label>
-    <input
-      id="monthly-budget"
-      name="monthly-budget"
-      type="number"
-      min="0"
-      step="0.10"
-      inputmode="decimal"
-      placeholder="Monthly budget"
-    >
-    <label for="savings-goal">Savings Goal</label>
-    <input
-      id="savings-goal"
-      name="savings-goal"
-      type="number"
-      min="0"
-      step="0.01"
-      inputmode="decimal"
-      placeholder="Savings goal"
-    >
+    <header class="app-header">
+      <h1>Total Budget:</h1>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">🌙</span>
+        <span id="theme-toggle-label">Switch to dark mode</span>
+      </button>
+    </header>
+    <div class="app-layout">
+      <div class="primary-column">
+        <label for="monthly-budget">Enter your budget for this month</label>
+        <input
+          id="monthly-budget"
+          name="monthly-budget"
+          type="number"
+          min="0"
+          step="0.10"
+          inputmode="decimal"
+          placeholder="Monthly budget"
+        >
+        <label for="savings-goal">Savings Goal</label>
+        <input
+          id="savings-goal"
+          name="savings-goal"
+          type="number"
+          min="0"
+          step="0.01"
+          inputmode="decimal"
+          placeholder="Savings goal"
+        >
 
-    <section class="monthly-summary" aria-labelledby="monthly-summary-heading">
+        <section class="monthly-summary" aria-labelledby="monthly-summary-heading">
       <h2 id="monthly-summary-heading">Monthly spending summary</h2>
       <div class="monthly-summary-content">
         <div class="monthly-totals">
           <p>Monthly spending: <output id="monthly-spending-total" aria-live="polite">$0.00</output></p>
           <p>Remaining balance: <output id="monthly-remaining-balance" aria-live="polite">--</output></p>
         </div>
-        <div class="monthly-chart-section">
-          <div
-            class="monthly-pie-chart"
-            id="monthly-pie-chart"
-            role="img"
-            aria-label="Enter a monthly budget to see the chart"
-          ></div>
-          <ul class="monthly-chart-legend">
-            <li><span class="legend-swatch spent-swatch"></span>Spent: <output id="monthly-spent-percent">--</output></li>
-            <li><span class="legend-swatch remaining-swatch"></span>Remaining: <output id="monthly-remaining-percent">--</output></li>
-          </ul>
+        <div class="monthly-charts">
+          <section class="monthly-chart-panel" aria-labelledby="budget-chart-heading">
+            <h3 id="budget-chart-heading">Spending vs. balance</h3>
+            <div class="monthly-chart-display">
+              <div
+                class="monthly-pie-chart"
+                id="monthly-pie-chart"
+                role="img"
+                aria-label="Enter a monthly budget to see the chart"
+              ></div>
+              <ul class="monthly-chart-legend">
+                <li><span class="legend-swatch spent-swatch"></span>Spent: <output id="monthly-spent-percent">--</output></li>
+                <li><span class="legend-swatch remaining-swatch"></span>Balance: <output id="monthly-remaining-percent">--</output></li>
+              </ul>
+            </div>
+          </section>
+          <section class="monthly-chart-panel" aria-labelledby="category-chart-heading">
+            <h3 id="category-chart-heading">Spending by category</h3>
+            <div class="monthly-chart-display">
+              <div
+                class="monthly-pie-chart category-pie-chart"
+                id="monthly-category-chart"
+                role="img"
+                aria-label="Enter spending amounts to see the category chart"
+              ></div>
+              <ul class="monthly-chart-legend monthly-category-legend">
+                <li>
+                  <span class="category-legend-name"><span class="legend-swatch food-swatch"></span>Food</span>
+                  <span class="category-legend-values"><output id="monthly-food-total">$0.00</output> (<output id="monthly-food-percent">--</output>)</span>
+                </li>
+                <li>
+                  <span class="category-legend-name"><span class="legend-swatch transport-swatch"></span>Transport</span>
+                  <span class="category-legend-values"><output id="monthly-transport-total">$0.00</output> (<output id="monthly-transport-percent">--</output>)</span>
+                </li>
+                <li>
+                  <span class="category-legend-name"><span class="legend-swatch shopping-swatch"></span>Shopping</span>
+                  <span class="category-legend-values"><output id="monthly-shopping-total">$0.00</output> (<output id="monthly-shopping-percent">--</output>)</span>
+                </li>
+              </ul>
+            </div>
+          </section>
         </div>
       </div>
-    </section>
+        </section>
 
-    <section class="weekly-section" aria-labelledby="weekly-heading">
+        <section class="weekly-section" aria-labelledby="weekly-heading">
       <h2 id="weekly-heading">Weekly budget</h2>
       <div class="weekly-summary">
         <span>Budget for each week</span>
@@ -61,49 +99,97 @@
       </div>
 
       <div class="week-list">
-        <section class="week-card" aria-labelledby="week-1-heading">
+        <section class="week-card" data-week="1" aria-labelledby="week-1-heading">
           <div class="week-heading-row">
             <h3 id="week-1-heading">Week 1:</h3>
             <output class="week-budget" id="week-1-budget" aria-label="Week 1 budget">--</output>
           </div>
-          <label for="week-1-spending">Week 1 spending</label>
-          <input class="week-spending" id="week-1-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
+          <div class="category-spending-list">
+            <div class="category-box category-food" data-category="Food">
+              <label for="week-1-food-spending">Food</label>
+              <input class="week-spending" id="week-1-food-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-transport" data-category="Transport">
+              <label for="week-1-transport-spending">Transport</label>
+              <input class="week-spending" id="week-1-transport-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-shopping" data-category="Shopping">
+              <label for="week-1-shopping-spending">Shopping</label>
+              <input class="week-spending" id="week-1-shopping-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+          </div>
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 1 progress"></progress>
           </div>
           <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
-        <section class="week-card" aria-labelledby="week-2-heading">
+        <section class="week-card" data-week="2" aria-labelledby="week-2-heading">
           <div class="week-heading-row">
             <h3 id="week-2-heading">Week 2:</h3>
             <output class="week-budget" id="week-2-budget" aria-label="Week 2 budget">--</output>
           </div>
-          <label for="week-2-spending">Week 2 spending</label>
-          <input class="week-spending" id="week-2-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
+          <div class="category-spending-list">
+            <div class="category-box category-food" data-category="Food">
+              <label for="week-2-food-spending">Food</label>
+              <input class="week-spending" id="week-2-food-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-transport" data-category="Transport">
+              <label for="week-2-transport-spending">Transport</label>
+              <input class="week-spending" id="week-2-transport-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-shopping" data-category="Shopping">
+              <label for="week-2-shopping-spending">Shopping</label>
+              <input class="week-spending" id="week-2-shopping-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+          </div>
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 2 progress"></progress>
           </div>
           <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
-        <section class="week-card" aria-labelledby="week-3-heading">
+        <section class="week-card" data-week="3" aria-labelledby="week-3-heading">
           <div class="week-heading-row">
             <h3 id="week-3-heading">Week 3:</h3>
             <output class="week-budget" id="week-3-budget" aria-label="Week 3 budget">--</output>
           </div>
-          <label for="week-3-spending">Week 3 spending</label>
-          <input class="week-spending" id="week-3-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
+          <div class="category-spending-list">
+            <div class="category-box category-food" data-category="Food">
+              <label for="week-3-food-spending">Food</label>
+              <input class="week-spending" id="week-3-food-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-transport" data-category="Transport">
+              <label for="week-3-transport-spending">Transport</label>
+              <input class="week-spending" id="week-3-transport-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-shopping" data-category="Shopping">
+              <label for="week-3-shopping-spending">Shopping</label>
+              <input class="week-spending" id="week-3-shopping-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+          </div>
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 3 progress"></progress>
           </div>
           <output class="remaining-budget" aria-live="polite">Remaining: --</output>
         </section>
-        <section class="week-card" aria-labelledby="week-4-heading">
+        <section class="week-card" data-week="4" aria-labelledby="week-4-heading">
           <div class="week-heading-row">
             <h3 id="week-4-heading">Week 4:</h3>
             <output class="week-budget" id="week-4-budget" aria-label="Week 4 budget">--</output>
           </div>
-          <label for="week-4-spending">Week 4 spending</label>
-          <input class="week-spending" id="week-4-spending" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount spent">
+          <div class="category-spending-list">
+            <div class="category-box category-food" data-category="Food">
+              <label for="week-4-food-spending">Food</label>
+              <input class="week-spending" id="week-4-food-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-transport" data-category="Transport">
+              <label for="week-4-transport-spending">Transport</label>
+              <input class="week-spending" id="week-4-transport-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+            <div class="category-box category-shopping" data-category="Shopping">
+              <label for="week-4-shopping-spending">Shopping</label>
+              <input class="week-spending" id="week-4-shopping-spending" type="number" min="0" step="1" inputmode="numeric" placeholder="Amount">
+            </div>
+          </div>
           <div class="week-progress-row">
             <progress max="100" value="0" aria-label="Week 4 progress"></progress>
           </div>
@@ -111,6 +197,28 @@
         </section>
       </div>
     </section>
+      </div>
+      <aside class="side-column" aria-label="Daily encouragement and money tips">
+        <section class="daily-streak" aria-labelledby="daily-streak-heading">
+          <div class="streak-flame" aria-hidden="true">🔥</div>
+          <div class="streak-message">
+            <h2 id="daily-streak-heading">Your daily streak</h2>
+            <p><output id="daily-streak-count" aria-live="polite">1</output> <span id="daily-streak-days">days</span> in a row</p>
+            <p class="streak-encouragement" id="daily-streak-encouragement">Come back tomorrow to keep it going!</p>
+          </div>
+        </section>
+        <section class="smart-tips" aria-labelledby="smart-tips-heading">
+          <div class="smart-tips-heading">
+            <span class="smart-tips-icon" aria-hidden="true">💡</span>
+            <div>
+              <h2 id="smart-tips-heading">Smart Tips</h2>
+              <p>Fresh ideas for saving and spending wisely</p>
+            </div>
+          </div>
+          <ul class="smart-tips-list" id="smart-tips-list" aria-live="polite"></ul>
+        </section>
+      </aside>
+    </div>
   </main>
 
   <script src="script.js"></script>
